@@ -6,14 +6,22 @@
 #include "GameFramework/GameModeBase.h"
 #include "ARPGGameGameModeBase.generated.h"
 
-/**
- * 
- */
+
+
 UCLASS()
 class ARPGGAME_API AARPGGameGameModeBase : public AGameModeBase
 {
 	GENERATED_BODY()
 public:
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
+	class USoundCue* BackgroundMusicCue;
+
+	UPROPERTY()
+	class UAudioComponent* BackgroundMusicComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 LastEnemyCountTime;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite)
 	int Lives;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite)
